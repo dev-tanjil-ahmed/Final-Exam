@@ -1,0 +1,98 @@
+{% extends 'Base/base.html' %}
+
+{% block title %}Movement Ledger{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Stock Movement Ledger</h2>
+
+    <a href="{% url 'stock_movement' %}" class="btn btn-primary">
+        + New Movement
+    </a>
+</div>
+
+<form method="GET" class="mb-3 d-flex gap-2" style="max-width: 350px;">
+
+    <select name="type" class="form-select">
+
+        <option value="">All Movements</option>
+
+        <option value="IN"
+        {% if selected_type == 'IN' %}selected{% endif %}>
+            Stock IN
+        </option>
+
+        <option value="OUT"
+        {% if selected_type == 'OUT' %}selected{% endif %}>
+            Stock OUT
+        </option>
+
+    </select>
+
+    <button type="submit" class="btn btn-dark">Filter</button>
+
+</form>
+
+<div class="table-responsive card">
+
+    <table class="table table-hover align-middle mb-0">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Date</th>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Reference Note</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for movement in movements %}
+
+            <tr>
+
+                <td>
+                    {{ movement.created_at|date:"d M Y, h:i A" }}
+                </td>
+
+                <td>{{ movement.product.name }}</td>
+
+                <td>{{ movement.product.sku }}</td>
+
+                <td>
+                    {% if movement.movement_type == 'IN' %}
+                        <span class="badge bg-success">IN</span>
+                    {% else %}
+                        <span class="badge bg-danger">OUT</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ movement.quantity }}</td>
+
+                <td>
+                    {{ movement.reference_note|default:"—" }}
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="6" class="text-center py-4">
+                    No stock movements found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'Base/base.html' %}
+
+{% block title %}Stock IN/OUT{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">Stock IN / OUT</h4>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Product</label>
+
+                        <select name="product" class="form-select" required>
+                            <option value="">Select Product</option>
+
+                            {% for product in products %}
+                                <option value="{{ product.id }}">
+                                    {{ product.name }} ({{ product.sku }})
+                                    - Stock: {{ product.current_stock }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Movement Type</label>
+
+                        <select name="movement_type" class="form-select" required>
+                            <option value="">Select Type</option>
+                            <option value="IN">Stock IN</option>
+                            <option value="OUT">Stock OUT</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Quantity</label>
+
+                        <input type="number" name="quantity"
+                               class="form-control" min="1"
+                               step="1" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Reference Note</label>
+
+                        <textarea name="reference_note"
+                                  class="form-control"
+                                  rows="3" maxlength="200"
+                                  placeholder="Optional note"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Update Stock
+                    </button>
+
+                    <a href="{% url 'product_list' %}" class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
